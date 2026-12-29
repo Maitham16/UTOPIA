@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTOPIA · The city experiment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M3 9L11 5V29L21 34L31 29V5L39 9V32L21 41L3 32ZM17 3L21 1L25 3V26L21 28L17 26Z"/></svg>
+ <b>UTOPIA</b><span id="seed"></span><span class="byline">10,000 residents</span>
+ <nav><button id="new">New city</button><button id="csv">Export CSV</button><button id="notes">City rules</button></nav>
+</header>
+<main>
+ <section class="view">
+  <canvas id="city" aria-label="Drag to orbit, scroll to zoom, select a neighborhood"></canvas>
+  <div id="status"></div><div id="district"></div>
+  <div class="legend"><span>Work</span><span>Rest</span><span>Visit</span><span>Help</span></div>
+  <div class="camera"><button data-shot="wide">Skyline</button><button data-shot="map">Map</button><button data-shot="home">Home</button><button data-shot="goal">Destination</button><button data-shot="street">River</button></div>
+ </section>
+ <aside>
+  <section class="results">
+   <div class="tabs"><button id="paid">Paid</button><button id="free">No money</button><button id="notice">+ Notices</button></div>
+   <div class="stats">
+    <div><small>At work</small><strong id="working"></strong></div>
+    <div><small>Missed dinner</small><strong id="missed"></strong></div>
+    <div><small>Food left</small><strong id="stock"></strong></div>
+   </div>
+   <canvas id="history" width="616" height="154" aria-label="Missed dinners by day in all three cities"></canvas>
+   <div class="line"><small>Missed dinners to date</small><b id="all"></b></div>
+   <div class="line"><small>Help planned / delivered</small><b><span id="plans"></span> / <span id="gifts"></span></b></div>
+   <div class="line"><small>Cooked / shipped</small><b><span id="cooked"></span> / <span id="sent"></span></b></div>
+  </section>
+  <section class="watch">
+   <div class="line"><label>Resident <input id="resident" type="number" value="1689" min="1" max="10000"></label><button id="prev" aria-label="Previous resident">‹</button><button id="more" aria-label="Next resident">›</button><button id="cook">#1689</button></div>
+   <div class="line"><b id="job"></b><span id="move"></span></div>
+   <div class="stats details">
+    <div><small>Coins</small><b id="cash"></b></div><div><small>Pantry</small><b id="pantry"></b></div><div><small>Energy</small><b id="health"></b></div>
+    <div><small>Social need</small><b id="social"></b></div><div><small>Hunger recall</small><b id="memory"></b></div><div><small>Missed</small><b id="loss"></b></div>
+   </div>
+   <div class="links"><button id="local"></button><button id="friend"></button></div>
+  </section>
+ </aside>
+ <section class="controls">
+  <div class="line bar">
+   <button id="play">Play</button><button id="back" aria-label="Previous day">−</button>
+   <label>Day <input type="number" id="number" min="0" max="120" value="0"></label>
+   <button id="next" aria-label="Next day">+</button><button id="speed">3×</button>
+   <nav><button id="change">Day 31</button><button id="first">First shortage</button><button id="finish">Day 120</button></nav>
+   <nav><button id="bars">Hunger map</button><button id="ledger">Food ledger</button><button id="reset">Reset</button></nav>
+  </div>
+  <input type="range" min="0" max="120" step="1" value="0" id="day" aria-label="City timeline">
+  <div class="line axis"><span>0</span><span>15</span><span>30</span><span>45</span><span>60</span><span>75</span><span>90</span><span>105</span><span>120</span></div>
+ </section>
+</main>
+<dialog id="food">
+ <form method="dialog"><button>Close</button></form>
+ <small>UTOPIA / DAILY MEALS</small>
+ <h2 id="date"></h2><p id="balance"></p>
+ <div class="scroll"><table><thead><tr><th>District</th><th>Growers</th><th>Cooks</th><th>Couriers</th><th>Carers</th><th>Cooked</th><th>Served</th><th>Gifts</th><th>Missed</th></tr></thead><tbody id="rows"></tbody></table></div>
+</dialog>
+<dialog id="about">
+ <form method="dialog"><button>Close</button></form>
+ <small>UTOPIA / EXPERIMENT</small>
+ <h2>One city, three histories</h2>
+ <p>All 10,000 simulated residents use the same rules through day 30. Paid keeps wages and prices. No money removes savings, wages and prices on day 31. Notices also shows yesterday’s local missed dinners to potential workers in each district.</p>
+ <p>Each person compares work, rest, a visit and an offer of help using energy, social need, finances, personal drive, hunger memory and two friends’ food supplies. Hunger recall gives yesterday’s history 77% weight and adds 23% for a missed dinner. Recovery benefits from carers at home.</p>
+ <p>Each shift pays four coins and a meal costs two while money exists. Each grower supplies six portions, each cook can prepare six meals and a courier can relocate nine surplus meals. Gifts happen before the kitchen queue. Pantry capacity is three. Stored meals beyond 920 per kitchen expire each night.</p>
+ <p>Choose an address on the map or enter a resident number. Markers represent decisions at each destination. Their street positions and the selected resident’s connection are schematic. Drag to orbit and scroll to zoom. The chart compares daily missed dinners. The hunger map adds a small base to each bar, then scales its height by local missed meals.</p>
+ <p>These are fictional rules. There is no mortality, migration or market pricing. Results illustrate the assumptions coded into this experiment.</p>
+</dialog>
+<script src="assets/three.min.js"></script>
+<script src="city.js"></script>
+<script src="skyline.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
